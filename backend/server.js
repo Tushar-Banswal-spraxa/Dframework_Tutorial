@@ -1,6 +1,8 @@
 import express from 'express';
-import { initFramework, addBaseRoutes, appConfig} from './Dframework.js';
+import session from 'express-session';
+import { initFramework, addBaseRoutes, appConfig } from './Dframework.js';
 import controllers from './controllers/index.js';
+import AuthController from './controllers/AuthController.js';
 
 const app = express();
 const port = appConfig.http.port || 3000;
@@ -8,12 +10,25 @@ const router = express.Router();
 
 await initFramework();
 addBaseRoutes(router, controllers);
+const authController = new AuthController();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Session middleware
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false,
+    httpOnly: true,
+    maxAge: 24 * 60 * 60 * 1000 // 24 hours
+  }
+}));
+
 app.use((req, res, next) => {
-  req.user = {};
+  req.user = req.session?.user || {};
   next();
 });
 
@@ -42,6 +57,10 @@ app.get('/', (req, res) => {
   });
 });
 
+// Mount auth router first (more specific path takes precedence)
+app.use('/api/auth', authController.getRouter());
+
+// Generic API routes for business objects
 app.use('/api', router);
 
 app.listen(port, () => {

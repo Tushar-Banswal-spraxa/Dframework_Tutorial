@@ -2,6 +2,7 @@ import { BrowserRouter as Router } from 'react-router-dom'
 import { useStateContext } from '@durlabh/dframework-ui';
 import { useEffect } from 'react';
 import InnerComponent from './components/InnerComponent.jsx';
+import { AppProvider } from './contexts/AppContext.jsx';
 
 function App() {
   const { dispatchData } = useStateContext();
@@ -19,13 +20,13 @@ function App() {
         Url: `/api/` 
       } 
     }});
-  }, []);
+  }, [dispatchData]);
   return (
-    <>
+    <AppProvider>
       <Router>
         <InnerComponent />
       </Router>
-    </>
+    </AppProvider>
   )
 }
 

@@ -6,8 +6,11 @@ class UserController extends BusinessBase {
     keyField = 'UserId';
     standardTable = true;
 
+    readOnlyColumns = [
+        'ConfirmPassword'
+    ]
+
     async beforeSave({ values}) {
-        delete values.ConfirmPassword;
         values.Age = dayjs().diff(dayjs(values.DateOfBirth), 'year');
     }
 }

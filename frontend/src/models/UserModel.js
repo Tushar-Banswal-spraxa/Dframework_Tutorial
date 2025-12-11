@@ -1,5 +1,4 @@
 import { UiModel } from '@durlabh/dframework-ui';
-import dayjs from 'dayjs';
 
 const Users = new UiModel({
     title: 'User',

@@ -1,5 +1,7 @@
 import UserController from "./UserController.js";
+import EmployeeController from "./EmployeeController.js";
 
 export default {
-    User: UserController
+    User: UserController,
+    Employee: EmployeeController
 }

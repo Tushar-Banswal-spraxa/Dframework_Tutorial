@@ -39,6 +39,8 @@ app.use((req, res, next) => {
   res.json = function (data) {
     const wrapped = {
       success: data.success || data.data?.success,
+      message: data.message || data.data?.message,
+      err: data.err || data.data?.err,
       ...data
     };
 

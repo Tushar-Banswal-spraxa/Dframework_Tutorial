@@ -3,5 +3,7 @@ import EmployeeController from "./EmployeeController.js";
 
 export default {
     User: UserController,
-    Employee: EmployeeController
+    Employee: EmployeeController,
+    LookupType: { user: {} },
+    Lookup: { user: {} }
 }

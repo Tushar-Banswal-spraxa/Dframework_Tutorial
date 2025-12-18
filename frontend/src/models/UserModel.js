@@ -16,7 +16,8 @@ const Users = new UiModel({
         { field: 'Address', label: 'Address', width: 100, type: 'string', multiline: true, variant: 'outlined' },
         { field: 'Age', label: 'Age', width: 100, type: 'number', readOnly: true },
         { field: 'DateOfBirth', label: 'Date of Birth', width: 150, type: 'date', required: true },
-        { field: 'IsActive', label: 'Active', width: 80, type: 'boolean' }
+        { field: 'IsActive', label: 'Active', width: 80, type: 'boolean' },
+        { field: 'CountryId', label: 'Country', width: 130, type: 'select', lookup: 'Countries' }
     ]
 });
 

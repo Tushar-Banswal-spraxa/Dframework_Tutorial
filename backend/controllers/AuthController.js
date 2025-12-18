@@ -9,12 +9,37 @@ class AuthController {
     }
 
     setupRoutes() {
+        this.router.get('/login', (req, res) => this.getSession(req, res));
         this.router.post('/login', (req, res) => this.login(req, res));
         this.router.post('/logout', (req, res) => this.logout(req, res));
     }
 
     getRouter() {
         return this.router;
+    }
+
+    async getSession(req, res) {
+        try {
+            if (req.session && req.session.user) {
+                return res.json({
+                    success: true,
+                    userDetails: req.session.user,
+                    menuDetails: req.session.menuDetails || [],
+                    permissions: req.session.permissions || {}
+                });
+            } else {
+                return res.json({
+                    success: false,
+                    message: 'No active session'
+                });
+            }
+        } catch (error) {
+            console.error('Session check error:', error);
+            return res.status(500).json({
+                success: false,
+                message: 'Error checking session'
+            });
+        }
     }
 
     async login(req, res) {

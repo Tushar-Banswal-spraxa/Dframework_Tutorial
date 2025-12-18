@@ -1,0 +1,10 @@
+[
+    {
+        "title": "Age constraint",
+        "pattern": "The UPDATE statement conflicted with the CHECK constraint \"(.+)\". The conflict occurred in database \"SampleDB\", table \"dbo.Users\", column 'Age'.",
+        "description": "${1} must be a valid age between 0 and 120",
+        "mappings": {
+            "CK_Users_Age": "User Age"
+        }
+    }
+]

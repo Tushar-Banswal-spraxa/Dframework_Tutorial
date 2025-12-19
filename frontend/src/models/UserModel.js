@@ -4,7 +4,8 @@ const Users = new UiModel({
     title: 'User',
     preferenceId: null,
     defaultSort: 'FirstName',
-    showHistory: false,
+    relations: ["Site"], //child grid
+    module: "Users",
     columns: [
         { field: 'UserId', width: 70 },
         { field: 'FirstName', label: 'First name', width: 130, type: 'string', max: 20 , required: true },
@@ -17,8 +18,8 @@ const Users = new UiModel({
         { field: 'Age', label: 'Age', width: 100, type: 'number', readOnly: true },
         { field: 'DateOfBirth', label: 'Date of Birth', width: 150, type: 'date', required: true },
         { field: 'IsActive', label: 'Active', width: 80, type: 'boolean' },
-        { field: 'CountryId', label: 'Country', width: 130, type: 'select', lookup: 'Countries' }
+        { field: 'CountryId', label: 'Country', width: 130, type: 'select', lookup: 'Countries' },
+        { field: 'UserTools', label: 'Tools', type:'autocomplete', width: 130, lookup: 'Tools', gridLabel: null }
     ]
 });
-
 export default Users;

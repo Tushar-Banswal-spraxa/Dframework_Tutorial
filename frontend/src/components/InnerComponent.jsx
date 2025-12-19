@@ -9,6 +9,8 @@ import { useMemo } from 'react';
 import { useAppContext } from '../contexts/AppContext.jsx';
 import { CircularProgress, Box, IconButton, Typography } from '@mui/material';
 import LogoutIcon from '@mui/icons-material/Logout';
+import UserForm from './Forms/UserForm.jsx'
+import SiteForm from './Forms/SiteForm.jsx'
 
 // Protected Route Component with NavigationBar
 const ProtectedRoute = ({ children }) => {
@@ -135,7 +137,7 @@ export default function InnerComponent() {
                     path="/users/:id" 
                     element={
                         <ProtectedRoute>
-                            <Users.Form />
+                            <UserForm />
                         </ProtectedRoute>
                     } 
                 />
@@ -152,6 +154,14 @@ export default function InnerComponent() {
                     element={
                         <ProtectedRoute>
                             <Employees.Form />
+                        </ProtectedRoute>
+                    } 
+                />
+                <Route 
+                    path="/users/:userId/:id" 
+                    element={
+                        <ProtectedRoute>
+                            <SiteForm />
                         </ProtectedRoute>
                     } 
                 />
